@@ -1,6 +1,6 @@
 # DSLS Main Experiment
 
-仅包含 **主实验（Main Scenario, `TaV=3, HeV=2, IRS=48, MED3`）** 的算法实现、环境仿真与训练/评测入口代码（不含绘图脚本及实验最终结果数据）。
+仅包含 **主实验（Main Scenario, `TaV=3, HeV=2, IRS=48, MED3`）** 的算法实现、环境仿真与训练/评测入口代码。
 
 ## 目录结构
 
