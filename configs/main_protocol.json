@@ -1,0 +1,220 @@
+{
+  "schema_version": "dsls_main_only_v1",
+  "algorithm_frozen": true,
+  "physical": {
+    "base_config": "configs/formal_v7/main.json",
+    "base_sha256": "a84cb0bfa6595eec199ce9a0317d0842e4477e2773c4127d32d756f865d01c03",
+    "med3_overrides": {
+      "arrival_interval": 0.7,
+      "deadline": 2.5,
+      "input_bits": 3500000.0,
+      "edge_bits": 1200000.0,
+      "output_bits": 200000.0,
+      "rb": 3,
+      "bandwidth": 9000000.0,
+      "noise_density": 5e-19,
+      "blockage": 0.25,
+      "irs_blockage": 0.05
+    }
+  },
+  "training": {
+    "seeds": [
+      11,
+      22,
+      33,
+      44
+    ],
+    "bc_episodes": 12,
+    "bc_epochs": 12,
+    "bc_anchors": 128,
+    "follower_leader_cycle": [
+      3,
+      3
+    ],
+    "selection_split": "dev",
+    "selection_scenes": [
+      31001,
+      31002,
+      31003,
+      31004,
+      31005,
+      31006
+    ],
+    "selection_rule": "global checkpoint per (case, method) minimizing 4-seed mean dev execution_cost, tie-broken by highest success_rate then latest step"
+  },
+  "evaluation": {
+    "split": "test",
+    "scenes": [
+      91001,
+      91002,
+      91003,
+      91004,
+      91005,
+      91006,
+      91007,
+      91008,
+      91009,
+      91010,
+      91011,
+      91012,
+      91013,
+      91014,
+      91015,
+      91016,
+      91017,
+      91018,
+      91019,
+      91020,
+      91021,
+      91022,
+      91023,
+      91024,
+      91025,
+      91026,
+      91027,
+      91028,
+      91029,
+      91030
+    ],
+    "a3_profiling_scene": 31001,
+    "a3_profiling_repeats": 3,
+    "composite_score_formula": "0.25*(minmax_min(lat)+minmax_min(tav_j)+minmax_max(sr)+minmax_max(bs_ut))"
+  },
+  "methods": {
+    "dsls": {
+      "label": "DSLS",
+      "config_delta": {
+        "lr": 0.00015,
+        "ppo_epochs": 2,
+        "ppo_target_kl": 0.01,
+        "ppo_minibatch": 64,
+        "entropy": 0.004,
+        "value_scale": 10.0,
+        "value_coef": 0.5,
+        "anchor_kl_limit": 0.0,
+        "anchor_beta": 0.05,
+        "leader_lr": 4e-05,
+        "critic_lr": 0.00025,
+        "leader_kl": 0.006,
+        "replay_warmup": 48,
+        "leader_pen_weight": 1.25,
+        "leader_delay_weight": 0.12,
+        "leader_markup_weight": 1.45,
+        "leader_price_ref": 0.42,
+        "insertion_schedule": true,
+        "risk_quantile": 0.55,
+        "risk_mean_weight": 0.1,
+        "tail_quantile": 0.8,
+        "predict_recovery": true,
+        "curriculum_prices": [
+          0.0,
+          0.1,
+          0.15,
+          0.3,
+          0.5,
+          0.75,
+          1.0
+        ],
+        "gnn": true
+      }
+    },
+    "fixed_original": {
+      "label": "PPO-FixedBS",
+      "config_delta": {
+        "replay_warmup": 32,
+        "just_in_time": true,
+        "release_lookahead": true,
+        "gnn": true,
+        "lr": 0.00015,
+        "ppo_epochs": 3,
+        "entropy": 0.02,
+        "ppo_minibatch": 64,
+        "ppo_target_kl": 0.01
+      }
+    },
+    "ddqn_standard": {
+      "label": "Dueling DDQN",
+      "config_delta": {
+        "replay_warmup": 32,
+        "just_in_time": true,
+        "release_lookahead": true,
+        "gnn": true,
+        "baseline_actor_lr": 0.0001,
+        "batch_size": 8
+      }
+    },
+    "shared_td3": {
+      "label": "Shared TD3",
+      "config_delta": {
+        "replay_warmup": 32,
+        "just_in_time": true,
+        "release_lookahead": true,
+        "gnn": true,
+        "baseline_actor_lr": 0.0001,
+        "baseline_critic_lr": 0.0003,
+        "batch_size": 8
+      }
+    },
+    "random_standard": {
+      "label": "Random-SAC",
+      "config_delta": {
+        "replay_warmup": 32,
+        "just_in_time": true,
+        "release_lookahead": true,
+        "gnn": true
+      }
+    },
+    "greedy": {
+      "label": "Greedy",
+      "config_delta": {
+        "replay_warmup": 32,
+        "just_in_time": true,
+        "release_lookahead": true,
+        "gnn": true
+      }
+    }
+  },
+  "cases": {
+    "main": {
+      "overrides": {},
+      "methods": [
+        "dsls",
+        "fixed_original",
+        "ddqn_standard",
+        "shared_td3",
+        "random_standard",
+        "greedy"
+      ],
+      "steps": 6240,
+      "checkpoints": [
+        3120,
+        4680,
+        6240
+      ]
+    }
+  },
+  "runtime_source_sha256": {
+    "dsls/channel.py": "8d14b3fcf33db35a3ceab7c1b45aa21ab1d02e4f42a7be903ee0216c95a66353",
+    "dsls/domain.py": "c8bfd7d42a28d20b0ad672bd6110ac5aefe7dc49fe5f636474779d73989aee6e",
+    "dsls/env.py": "c409510c7418eb181c55348ffa7160e56075b0138744e9db19805604c280b2a3",
+    "dsls/workload.py": "52e5499b05f23caa35be9f40f5636e592dce754d40548e5d2eaca18a9ac6618a",
+    "dsls/accel_index.py": "62b9ddebf5eb1ee6866589562419b38a033255465a728143f4da68c1078615e5",
+    "dsls/baselines.py": "204c8bbe58876ee9e4f34bf18a24e2e7225ecf6d8afbaf19fced46d2ce394164",
+    "dsls/networks.py": "cde04727ee6dea8e7942d59b6ee7389be4d3542087cfeca35d7342030fcd5464",
+    "dsls/learning.py": "4759df3bbb6bd84714b8e007cc336353fe333396575f8f6d263b30d6d535f84f",
+    "dsls/training.py": "06c33bc2e72088af4364c86f8e17566523c8e94985d6fd65e04566f5d90a3cd4",
+    "dsls/metrics.py": "672b763781ab9e9ac63a59cdf92192dd25b9e25d08f66e2265e18fd8682260a5",
+    "v5/learning.py": "ed3aa7a9f7786cbfe38f185cf744bb1df105c244e72c60c7445714c1648afb64",
+    "v7/environment.py": "c391cdcd9d33f1a52b26ed93e2e3074a04d5d181d6ca9ac6d009ac4fda114788",
+    "v7/features.py": "0add568ce9aaba1383cde347159e3432873e07f91c6c28ac220bf9e668ec1bc2",
+    "v7/robust.py": "4b60b680d5741e239d63d5c81c00df3fe2e05b868c69bcb7bbe51db7ff063e7d",
+    "v7/risk_native.py": "74ea0e783e5430d34f29c2996bb967e92d71bd635c3cb7b675cb98c5e2db1a2b",
+    "v7/standard_baselines.py": "91968fc3a3b281a202ec217b1542f7fbb78b181ba6210cd121f52c76a7fec5bc",
+    "v7/training.py": "1fe6b0694802aa02abd786d7652959143a7937e2493b7d70b49bb2b05d6b5a62",
+    "v8/features_final.py": "34d8ddab5b8e38d8b00aa400a4f37b554a7cc035aba503c3a380a830bb7ec0e4",
+    "v8/policy_v8.py": "78d61ffc3ade886f07b1dea1345dab09a6fa6a8a75619855c5f550515faa5377",
+    "v8/leader_v9.py": "0e83b67b67c60f51b84aed5e50ed1b3147fb571da5c903146e111dc822079a24",
+    "v8/trainer_final.py": "e5493059e93aeb65c25641b96c10d1626ab7ef273a74435281950c9d72ab0570",
+    "final_control_clock.py": "ced128c58dcc8aaf5ee5fc86365b113fe438850a68f0e4c2b4c5775affb9b388"
+  }
+}

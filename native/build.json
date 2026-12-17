@@ -1,0 +1,18 @@
+{
+  "command": [
+    "gcc",
+    "-O3",
+    "-fPIC",
+    "-shared",
+    "-ffp-contract=off",
+    "-fno-fast-math",
+    "-I<python-include>",
+    "-I<numpy-include>",
+    "runs/online_acceleration_study/stage2/native/risk_core.c",
+    "-o",
+    "runs/online_acceleration_study/stage2/native/_dsls_risk_core.cpython-310-x86_64-linux-gnu.so"
+  ],
+  "seconds": 0.18668216466903687,
+  "Python": "3.10",
+  "numpy": "2.2.5"
+}
